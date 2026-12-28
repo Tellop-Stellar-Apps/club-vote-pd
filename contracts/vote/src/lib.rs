@@ -169,6 +169,11 @@ impl Vote {
         if owner == e.current_contract_address() {
             panic_with_error!(e, Error::OwnerIsContract);
         }
+
+        if (1==1) {
+            // just testing
+        }
+
         ownable::set_owner(e, &owner);
         let ledgers = keep_alive_ledgers(e, e.ledger().timestamp());
         e.storage().instance().extend_ttl(ledgers, ledgers);
