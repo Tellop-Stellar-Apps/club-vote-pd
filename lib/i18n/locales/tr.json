@@ -257,6 +257,7 @@
   "vote.oneVote": "1 oy",
   "vote.votes": "{count} oy",
   "vote.total": "Toplam oy: {count}",
+  "vote.noVotes": "Bu soruda kimse oy vermedi.",
   "vote.public": "Stellar’ın test ağında cüzdanı olan herkes oy verebilir, bu yüzden oylama kişileri değil cüzdanları sayar. Oylar herkese açıktır: hangi cüzdanın neyi seçtiğini herkes Stellar Expert’te görebilir.",
   "vote.seeContract": "Bu oylamayı Stellar Expert’te gör",
   "vote.seeChange": "Stellar Expert’te gör",
