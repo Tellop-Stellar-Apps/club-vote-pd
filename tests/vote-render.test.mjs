@@ -60,6 +60,7 @@ const { renderToString } = await import('react-dom/server');
 const { VoteSample } = await import('../app/vote-sample.tsx');
 const { VotePanel } = await import('../app/vote-panel.tsx');
 const { OpenQuestionForm } = await import('../app/vote-open-form.tsx');
+const voteResult = await import('../app/vote-result.tsx');
 const { MESSAGES, t } = await import('../lib/i18n/index.js');
 const { CONTRACT_ID, FRIEND } = await import('./fixtures/stellar/fake-network.mjs');
 
@@ -158,5 +159,19 @@ test('the owner’s form starts with the question, two choices, the end day and 
     assert.equal(words.includes(t('vote.form.cancel', locale)), false);
     // Every control is a kit piece: none of the browser's own.
     assert.equal(/<(?:button|input)(?![^>]*data-slot)/.test(page), false, 'a control without the kit’s mark');
+  }
+});
+
+test('a question nobody voted on says so in place of the total, and keeps its bars', () => {
+  const { QuestionResult } = voteResult;
+  for (const locale of ['en', 'tr']) {
+    const empty = draw(createElement(QuestionResult, { text: 'Q?', choices: ['A', 'B'], votes: [0, 0], locale }));
+    assert.ok(wordsOf(empty).includes(t('vote.noVotes', locale)), `${locale} sentence`);
+    assert.equal(wordsOf(empty).includes(t('vote.total', locale, { count: '0' })), false, `${locale} no zero total`);
+    assert.equal(empty.split('data-slot="progress-indicator"').length - 1, 2, `${locale} bars kept`);
+
+    const one = draw(createElement(QuestionResult, { text: 'Q?', choices: ['A', 'B'], votes: [1, 0], locale }));
+    assert.ok(wordsOf(one).includes(t('vote.total', locale, { count: '1' })), `${locale} total`);
+    assert.equal(wordsOf(one).includes(t('vote.noVotes', locale)), false, `${locale} no sentence`);
   }
 });
