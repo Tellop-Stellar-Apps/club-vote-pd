@@ -54,7 +54,9 @@ export function QuestionResult(props: {
           </li>
         ))}
       </ol>
-      <p className="vote-total m-0 text-sm">{t('vote.total', locale, { count: String(result.total) })}</p>
+      <p className="vote-total m-0 text-sm">
+        {result.total === 0 ? t('vote.noVotes', locale) : t('vote.total', locale, { count: String(result.total) })}
+      </p>
       {props.children}
     </div>
   );

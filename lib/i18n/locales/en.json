@@ -257,6 +257,7 @@
   "vote.oneVote": "1 vote",
   "vote.votes": "{count} votes",
   "vote.total": "Total votes: {count}",
+  "vote.noVotes": "Nobody has voted on this question.",
   "vote.public": "Anyone with a wallet on Stellar’s test network can vote, so this counts wallets, not people. Votes are public: anyone can see on Stellar Expert which wallet chose what.",
   "vote.seeContract": "See this vote on Stellar Expert",
   "vote.seeChange": "See it on Stellar Expert",
